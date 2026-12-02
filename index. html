@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Coffee</title>
+<style>
+body{margin:0;font-family:Arial;background:#f6f1e9;color:#35251d}
+header{background:#38251d;color:white;padding:30px;text-align:center}
+h1{font-size:30px}
+main{padding:18px}
+.product{background:white;padding:16px;margin:12px 0;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+button{background:#754b32;color:white;border:0;border-radius:8px;padding:12px}
+.price{color:#9a602e;font-weight:bold}
+.cart{background:white;padding:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>☕ FRIENDS COFFEE</h1>
+<p>Bienvenue chez vous</p>
+</header>
+<main>
+<h2>Notre Menu</h2>
+<div id="products"></div>
+<h2>Mon panier</h2>
+<div class="cart">
+<div id="cart">Votre panier est vide</div>
+<p id="total">Total : 0 DT</p>
+<button onclick="order()">Commander</button>
+</div>
+</main>
+<script>
+const products=[
+["Espresso",2.5],
+["Direct",3],
+["Cappuccino",4],
+["Café Crème",3.5],
+["Thé",2.5],
+["Jus frais",5]
+];
+let basket=[];
+products.forEach((p,i)=>{
+document.getElementById("products").innerHTML+=
+`<div class="product"><div><b>${p[0]}</b><br><span class="price">${p[1]} DT</span></div><button onclick="add(${i})">Ajouter +</button></div>`;
+});
+function add(i){basket.push(products[i]);show();}
+function show(){
+document.getElementById("cart").innerHTML=basket.map(p=>p[0]).join("<br>")||"Votre panier est vide";
+let total=basket.reduce((s,p)=>s+p[1],0);
+document.getElementById("total").innerText="Total : "+total.toFixed(2)+" DT";
+}
+function order(){
+if(!basket.length){alert("Panier vide");return;}
+alert("Votre commande est prête. Nous ajouterons WhatsApp ensuite.");
+}
+</script>
+</body>
+</html>
